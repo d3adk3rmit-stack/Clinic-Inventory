@@ -4,7 +4,7 @@
     "private":  true,
     "scripts":  {
                     "dev":  "next dev",
-                    "build":  "prisma generate \u0026\u0026 next build",
+                    "build":  "prisma generate && next build",
                     "start":  "next start",
                     "lint":  "eslint",
                     "postinstall":  "prisma skills sync || exit 0"
@@ -22,7 +22,6 @@
                          "zod":  "^4.6.7"
                      },
     "devDependencies":  {
-                            "@prisma/prisma7":  "^7.10.1",
                             "@tailwindcss/postcss":  "^4.3.5",
                             "@tailwindcss/turbopack":  "4.3.3",
                             "@types/bcryptjs":  "^2.4.6",
@@ -32,7 +31,7 @@
                             "@types/react-dom":  "^19",
                             "eslint":  "^10",
                             "eslint-config-next":  "16.5.3",
-                            "prisma":  "^8.0.0-rc.45",
+                            "prisma":  "^7.10.1",
                             "tailwindcss":  "^4.3.3",
                             "tsx":  "^4.23.16",
                             "typescript":  "^5"
