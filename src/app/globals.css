@@ -1,26 +1,92 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: #f0f6f6;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Soft ambient teal/emerald glow behind frosted glass panels */
+.ambient-canvas {
+  background-color: #eef5f5;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(20, 184, 166, 0.22) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.18) 0px, transparent 45%),
+    radial-gradient(at 80% 100%, rgba(15, 118, 110, 0.18) 0px, transparent 50%),
+    radial-gradient(at 15% 85%, rgba(52, 211, 153, 0.15) 0px, transparent 45%);
+  background-attachment: fixed;
+}
+
+/* Shiny frosted glass card for dashboard KPIs, tables, and sections */
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 10px 30px -12px rgba(11, 34, 40, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20, 184, 166, 0.35);
+  box-shadow:
+    0 16px 36px -14px rgba(15, 118, 110, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Shiny dark teal glass for the sidebar */
+.glass-sidebar {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 45, 53, 0.9) 0%,
+    rgba(7, 26, 31, 0.94) 100%
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border-right: 1px solid rgba(94, 234, 212, 0.16);
+  box-shadow:
+    4px 0 30px rgba(7, 26, 31, 0.25),
+    inset -1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Glossy active nav pill */
+.glass-nav-active {
+  background: linear-gradient(
+    135deg,
+    rgba(45, 212, 191, 0.28) 0%,
+    rgba(15, 118, 110, 0.22) 100%
+  );
+  border: 1px solid rgba(94, 234, 212, 0.38);
+  box-shadow:
+    0 4px 16px -4px rgba(20, 184, 166, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  .ambient-canvas {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .glass-card {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
 }

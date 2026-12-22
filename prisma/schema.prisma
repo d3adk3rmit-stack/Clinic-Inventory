@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  CLINIC_PIC
+  ASSISTANT
+}
+
+enum Category {
+  PPE
+  CONSUMABLES
+  DENTAL
+  DISPENSING
+}
+
+enum BatchStatus {
+  ACTIVE
+  DEPLETED
+  EXPIRED
+}
+
+enum MovementType {
+  STOCK_IN
+  STOCK_OUT
+  ADJUSTMENT
+  EXPIRED_WRITEOFF
+}
+
+model User {
+  id           String          @id @default(cuid())
+  name         String
+  email        String          @unique
+  passwordHash String
+  role         Role            @default(ASSISTANT)
+  isActive     Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+
+  itemsCreated Item[]
+  movements    StockMovement[]
+}
+
+model Item {
+  id           String          @id @default(cuid())
+  sku          String          @unique
+  name         String
+  category     Category
+  unit         String
+  reorderLevel Int
+  isArchived   Boolean         @default(false)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  createdById  String
+  createdBy    User            @relation(fields: [createdById], references: [id])
+
+  batches      StockBatch[]
+  movements    StockMovement[]
+
+  @@index([category])
+  @@index([isArchived])
+}
+
+model StockBatch {
+  id             String          @id @default(cuid())
+  batchNumber    String
+  quantityOnHand Int
+  expiryDate     DateTime
+  supplierName   String
+  status         BatchStatus     @default(ACTIVE)
+  createdAt      DateTime        @default(now())
+
+  itemId         String
+  item           Item            @relation(fields: [itemId], references: [id])
+  movements      StockMovement[]
+
+  @@index([itemId])
+  @@index([expiryDate])
+}
+
+model StockMovement {
+  id            String       @id @default(cuid())
+  type          MovementType
+  quantityDelta Int
+  reason        String
+  createdAt     DateTime     @default(now())
+
+  itemId        String
+  item          Item         @relation(fields: [itemId], references: [id])
+  batchId       String?
+  batch         StockBatch?  @relation(fields: [batchId], references: [id])
+  createdById   String
+  createdBy     User         @relation(fields: [createdById], references: [id])
+
+  @@index([itemId])
+  @@index([createdAt])
+}
