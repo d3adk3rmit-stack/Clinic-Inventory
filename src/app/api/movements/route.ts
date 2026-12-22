@@ -1,9 +1,14 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { getSessionUser } from "@/lib/auth";
+import { NextRequest, NextResponse } from "next/server";
 import { BatchStatus, MovementType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { createMovementSchema } from "@/lib/validation";
 
 export async function GET(req: NextRequest) {
+  const session = await getSessionUser();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const { searchParams } = new URL(req.url);
     const itemId = searchParams.get("itemId")?.trim();
@@ -34,6 +39,10 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const session = await getSessionUser();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const body = await req.json();
     const parsed = createMovementSchema.safeParse(body);

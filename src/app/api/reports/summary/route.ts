@@ -1,8 +1,13 @@
-﻿import { NextResponse } from "next/server";
+import { getSessionUser } from "@/lib/auth";
+import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { computeItemStock } from "@/lib/inventory";
 
 export async function GET() {
+  const session = await getSessionUser();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const items = await prisma.item.findMany({
       where: { isArchived: false },

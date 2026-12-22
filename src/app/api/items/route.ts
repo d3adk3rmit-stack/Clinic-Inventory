@@ -1,4 +1,5 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { getSessionUser } from "@/lib/auth";
+import { NextRequest, NextResponse } from "next/server";
 import { BatchStatus, Category, MovementType, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { computeItemStock, AlertStatus } from "@/lib/inventory";
@@ -7,6 +8,10 @@ import { createItemSchema } from "@/lib/validation";
 const VALID_CATEGORIES = new Set<string>(Object.values(Category));
 
 export async function GET(req: NextRequest) {
+  const session = await getSessionUser();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const { searchParams } = new URL(req.url);
     const q = searchParams.get("q")?.trim() ?? "";
@@ -62,6 +67,10 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const session = await getSessionUser();
+  if (!session) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const body = await req.json();
     const parsed = createItemSchema.safeParse(body);
