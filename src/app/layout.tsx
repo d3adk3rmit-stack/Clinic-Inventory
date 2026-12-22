@@ -22,6 +22,7 @@ export default function RootLayout({
           <Navbar />
         <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8"><div className="mx-auto w-full max-w-[1600px]">
           {children}
+          
         </div></main></ToastProvider></div>
       </body>
     </html>
